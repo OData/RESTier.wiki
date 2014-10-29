@@ -13,12 +13,21 @@ In the _New Project_ dialog, select _Empty_ template. Under “Add folders and c
 <img src="https://raw.githubusercontent.com/wiki/OData/DomainFramework/images/Nothwind2.png" width="600px" height="400px" align="center"  />
 
 #### Install the Domain Framework Packages
-**Need to be filled in **
+Please be noted that the current version is Preview and the nuget package is on [MyGet](https://www.myget.org/F/df/) temporarily.
 
-#### Enable Entity Framework
-For this sample, we will use Entity Framework 6 Tools to automatically generate the model class from the database file. So download and install the EF 6 tools [here](http://www.microsoft.com/en-in/download/details.aspx?id=40762).
+First add the MyGet feed. Click _Tools_ -> _Library Package Manager_ -> _Manage NuGet Packages for Solution..._, then click _Settings_ and then click the "+" on the top right. Add the MyGet seed to _Available package sources_
+
+<img src="https://raw.githubusercontent.com/wiki/OData/DomainFramework/images/nuget2.png" width="600px" height="400px" align="center"  />
+
+Then search "domain" for related packages. Please make sure that you choose _Include Prerelease_ . Then click _Install_ to install all the packages
+
+<img src="https://raw.githubusercontent.com/wiki/OData/DomainFramework/images/nuget1.png" width="600px" height="400px" align="center"  />
 
 #### Generate the model class
+Current version of Domain Framework only supports Entity Framework. You can choose various ways to generate the model class like code first and others supported by EF.
+
+For this sample, we will use Entity Framework 6 Tools to automatically generate the model class from the database file. So download and install the EF 6 tools [here](http://www.microsoft.com/en-in/download/details.aspx?id=40762).
+
 First you need to import the Northwind database file. (Please download the Northwind database [here](http://northwinddatabase.codeplex.com/releases/view/71634) )
 
 In Solution Explorer, right-click the App_Data folder. From the context menu, click _Add > Existing Item…_ and navigate to the downloaded Northwind database file.
@@ -41,7 +50,7 @@ And now when you check the Models folder in Solution Explorer, you can see all m
 
 <img src="https://raw.githubusercontent.com/wiki/OData/DomainFramework/images/Nothwind7.png" width="400px" height="500px" align="center"  />
 
-#### Enable Domain Controller
+#### Create the Controller
 In Solution Explorer, right-click the Models folder. From the context menu, click Add > Class, name the class NorthwindDomain. In the NorthwindDomain.cs, replace the code with the following.
 
 ```
