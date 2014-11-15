@@ -16,13 +16,6 @@ public string GetCustomerCompanyName([FromODataUri]string key)
     return DbContext.Customers.Where(c => c.CustomerID == key).Select(c => c.CompanyName).FirstOrDefault();
 }
 
-// Attribute routing to enable $count
-[ODataRoute("Products/$count")]
-public IHttpActionResult GetProductsCount()
-{
-    return Ok(DbContext.Products.Count());
-}
-
 // Attribute routing to enable UPDATE on property
 [HttpPut]
 [ODataRoute("Products({key})/UnitPrice")]
@@ -53,10 +46,20 @@ public IHttpActionResult UpdateProductUnitPrice(int key, [FromBody]decimal price
     return Ok(price);
 }
 ```
+### Enabling Entity Counts
+Entity counts are not currently handled by the ODataDomainController, but you can easily implement them yourself. The example below queries the database for the count asynchronously.
 
+```
+// Attribute routing to enable $count
+[ODataRoute("Products/$count")]
+public async Task<IHttpActionResult> GetProductsCount()
+{
+    return Ok(await DbContext.Products.CountAsync());
+}
+```
 ### How to Enable Rich Domain Logic
 
-One important feature for Domain Framework is that it can easily enable rich domain logic based on conventions in Domain Framework. We will show how to easily make domain logic work in the following part. Be aware that the domain logic is based on conventions, so for imperative views, entity set filter and submit logic, make sure you add  `[EnableConventions]` and for security, make sure you add `[EnableRoleBasedSecurity]`
+One important feature for Domain Framework is that it can easily enable rich domain logic based on conventions in Domain Framework. Be aware that the domain logic is based on conventions, so for imperative views, entity set filters and submit logic, make sure you add the `[EnableConventions]` attribute to your ODataDomainController class.
 
 #### Imperative Views
 With the convention-based module, you define these using `protected` properties that return `IQueryable<T>`. For the current iteration, `T` must be an existing entity type. Imperative views are also read-only in the current iteration. For example, by adding the code below to NorthwindDomain.cs, you can easily add an entity set named CurrentOrders in both metadata and entity set containers.
@@ -119,6 +122,17 @@ private IQueryable<Customer> OnFilterCustomers(IQueryable<Customer> customers)
 }
 ```
 
+### Enabling Filtered Entity Counts
+Because Entity Counts are not handled internally, the aforementioned Count method will not be passed through any filters you create. To correct this, you must modify your Count function to explicitly call the filter method. An example of this is below.
+
+```
+// Attribute routing to enable $count
+[ODataRoute("Products/$count")]
+public async Task<IHttpActionResult> GetCustomersCount()
+{
+    return Ok(await OnFilterCustomers(DbContext.Customers).CountAsync());
+}
+```
 #### Submit Logic
 Domain framework also can help you with your submit logic. By adding the code below to NorthwindDomain.cs, you can define what to be done when updating a Product. You can do this to all entity set with all operations (Updated, Inserted, Deleted, Updating, Inserting, Deleting) as long as you follow the naming convention OnOperationEntitySet.
 ```
