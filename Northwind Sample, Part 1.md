@@ -13,10 +13,10 @@ In the _New Project_ dialog, select _Empty_ template. Under “Add folders and c
 <img src="https://raw.githubusercontent.com/wiki/OData/DomainFramework/images/Nothwind2.png" width="600px" height="400px" align="center"  />
 
 #### Install the WebApi OData v4 Packages
-In the current preview, not all of the required packages are referenced correctly. Before you install the Domain Framework packages, you must install the Microsoft.AspNet.OData package from the Official NuGet Feed.
+In the current preview, not all of the required packages are referenced correctly. Before you install the Domain Framework packages, you must install the `Microsoft.AspNet.OData` package from the Official NuGet Feed.
 
 #### Install the Domain Framework Packages
-PLEASE NOTE: that the current version is a preview, so we are shipping the NuGet package to our team's MyGet feed[MyGet](https://www.myget.org/F/df/) for the time being. You will need to add that feed to your Package Sources in order to install the bits.
+PLEASE NOTE: that the current version is a preview, so we are shipping the NuGet package to [our team's MyGet feed](https://www.myget.org/F/df/) for the time being. You will need to add that feed to your Package Sources in order to install the bits.
 
 First add the MyGet feed. Click _Tools_ -> _Library Package Manager_ -> _Manage NuGet Packages for Solution..._, then click _Settings_ and then click the "+" on the top right. Add the MyGet seed to _Available package sources_
 
