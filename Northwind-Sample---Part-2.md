@@ -127,7 +127,7 @@ Because Entity Counts are not handled internally, the aforementioned Count metho
 
 ```
 // Attribute routing to enable $count
-[ODataRoute("Products/$count")]
+[ODataRoute("Customers/$count")]
 public async Task<IHttpActionResult> GetCustomersCount()
 {
     return Ok(await OnFilterCustomers(DbContext.Customers).CountAsync());
