@@ -148,7 +148,7 @@ private void OnInsertedProducts(Product product)
 ```
 By adding the code above, 
 
-#### Role-based security
+#### Role-based Security
 Domain framework also allows role-based security. When you enable role-based security, the entire domain is locked down, and you need to grant specific permissions to open up pieces of it. For each grant, you must specify a permission; you can see what those are from the enumeration. You can optionally specify what securable the permission applies to and specify to which role (an arbitrary name) the permission applies to. By adding the code below to NorthiwindDomain.cs, you can grant several different permissions to different entity set. This is just an example, there are quite a lot of compositions for permissions. We will have a more detailed documentation for this and you can first try them by yourself.
 ```
 [EnableRoleBasedSecurity]
