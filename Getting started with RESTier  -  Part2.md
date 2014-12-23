@@ -1,5 +1,3 @@
-#Northwind Sample - Part 2
-
 This is the second and advanced part of tutorial for a Domain Framework Sample Service based on Northwind. This part mainly focuses on how to enable rich domain logic and fill the feature gap between Web API OData and based on the previous part of [tutorial](https://github.com/OData/DomainFramework/wiki/Northwind-Sample---Part-1).
 
 ### Fallback to Web API OData
