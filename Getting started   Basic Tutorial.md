@@ -1,5 +1,5 @@
 # Getting started - Basic Tutorial
-RESTier is a new RESTful API development framework for building standardized OData V4 services with rich domain logic. This tutorial shows how to create a basic OData V4 endpoint using RESTier in a few minutes. Then in [part 2](https://github.com/OData/RESTier/wiki/Getting-started---Advanced-Tutorial, we will show how to add more features and rich domain logic in this sample service. We will use Northwind as the sample database and Entity Framework as the data proxy.
+RESTier is a new RESTful API development framework for building standardized OData V4 services with rich domain logic. This tutorial shows how to create a basic OData V4 endpoint using RESTier in a few minutes. Then in [part 2](https://github.com/OData/RESTier/wiki/Getting-started---Advanced-Tutorial), we will show how to add more features and rich domain logic in this sample service. We will use Northwind as the sample database and Entity Framework as the data proxy.
 
 #### Create the Visual Studio Project
 In Visual Studio, from the File menu, select _New > Project_.
