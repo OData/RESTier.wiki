@@ -15,7 +15,7 @@ In the _New Project_ dialog, select _Empty_ template. Under “Add folders and c
 
 To install RESTier 0.1.0-pre, run the following command in the Package Manager Console
 ```
-PM> Install-Package Restier
+PM> Install-Package Microsoft.Restier -Pre 
 ```
 
 #### Generate the model class
