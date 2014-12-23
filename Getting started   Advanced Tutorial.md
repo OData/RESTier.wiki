@@ -1,11 +1,11 @@
 # Getting started - Advanced Tutorial
 
-This is the second and advanced part of tutorial for a Domain Framework Sample Service based on Northwind. This part mainly focuses on how to enable rich domain logic and fill the feature gap between Web API OData and based on the previous part of [tutorial](https://github.com/OData/DomainFramework/wiki/Northwind-Sample---Part-1).
+This is the second and advanced part of tutorial for a RESTier Sample Service based on Northwind. This part mainly focuses on how to enable rich domain logic and fill the feature gap between Web API OData and based on the previous part of [tutorial](https://github.com/OData/RESTier/wiki/Getting-started---Basic-Tutorial).
 
-### Fallback to Web API OData
-Domain Framework currently is still a preview release, so there are still some room to improve and features not natively supported. For example, CUD (Create, Update, Delete) are only supported for top-level entities. So we provide ways to fallback to Web API OData to fill these feature gaps.
+## Fallback to Web API OData
+RESTier currently is still a preview release, so there are still some room to improve and features not natively supported. For example, CUD (Create, Update, Delete) are only supported for top-level entities. So we provide ways to fallback to Web API OData to fill these feature gaps.
 
-#### Attribute Routing
+### Attribute Routing
 You can use Attribute Routing to fall back to Web API OData. Add the code below to NorthwindController.cs. 
 ```
 // Attribute routing to enable query on property and property value
@@ -46,7 +46,8 @@ public IHttpActionResult UpdateProductUnitPrice(int key, [FromBody]decimal price
     return Ok(price);
 }
 ```
-### Enabling Entity Counts
+**Enabling Entity Counts**
+
 Entity counts are not currently handled by the ODataDomainController, but you can easily implement them yourself. The example below queries the database for the count asynchronously.
 
 ```
@@ -57,11 +58,12 @@ public async Task<IHttpActionResult> GetProductsCount()
     return Ok(await DbContext.Products.CountAsync());
 }
 ```
-### How to Enable Rich Domain Logic
 
-One important feature for Domain Framework is that it can easily enable rich domain logic based on conventions in Domain Framework. Be aware that the domain logic is based on conventions, so for imperative views, entity set filters and submit logic, make sure you add the `[EnableConventions]` attribute to your ODataDomainController class.
+## How to Enable Rich Domain Logic
 
-#### Imperative Views
+One important feature for RESTier is that it can easily enable rich domain logic based on conventions in RESTier. Be aware that the domain logic is based on conventions, so for imperative views, entity set filters and submit logic, make sure you add the `[EnableConventions]` attribute to your ODataDomainController class.
+
+### Imperative Views
 With the convention-based module, you define these using `protected` properties that return `IQueryable<T>`. For the current iteration, `T` must be an existing entity type. Imperative views are also read-only in the current iteration. For example, by adding the code below to NorthwindDomain.cs, you can easily add an entity set named CurrentOrders in both metadata and entity set containers.
 
 ```
@@ -112,7 +114,7 @@ And you can query on CurrentOrders http://localhost:31181/api/Northwind/CurrentO
 }
 ```
 
-#### Entity Set Filters
+### Entity Set Filters
 With the convention-based module, these are specified using “OnFilterEntitySet” taking an `IQueryable<T>` and returning an `IQueryable<T>` where `T` is the type of the entities in the entity set. By adding the code below to NorthwindDomain.cs, all queries to Customers will only return Customers from France.
 
 ```
@@ -134,8 +136,8 @@ public async Task<IHttpActionResult> GetCustomersCount()
     return Ok(await OnFilterCustomers(DbContext.Customers).CountAsync());
 }
 ```
-#### Submit Logic
-Domain framework also can help you with your submit logic. By adding the code below to NorthwindDomain.cs, you can define what to be done when updating a Product. You can do this to all entity set with all operations (Updated, Inserted, Deleted, Updating, Inserting, Deleting) as long as you follow the naming convention OnOperationEntitySet.
+### Submit Logic
+RESTier also can help you with your submit logic. By adding the code below to NorthwindDomain.cs, you can define what to be done when updating a Product. You can do this to all entity set with all operations (Updated, Inserted, Deleted, Updating, Inserting, Deleting) as long as you follow the naming convention OnOperationEntitySet.
 ```
 private void OnUpdatingProducts(Product product)
 {
@@ -149,8 +151,8 @@ private void OnInsertedProducts(Product product)
 ```
 By adding the code above, 
 
-#### Role-based Security
-Domain framework also allows role-based security. When you enable role-based security, the entire domain is locked down, and you need to grant specific permissions to open up pieces of it. For each grant, you must specify a permission; you can see what those are from the enumeration. You can optionally specify what securable the permission applies to and specify to which role (an arbitrary name) the permission applies to. By adding the code below to NorthiwindDomain.cs, you can grant several different permissions to different entity set. This is just an example, there are quite a lot of compositions for permissions. We will have a more detailed documentation for this and you can first try them by yourself.
+### Role-based Security
+RESTier also allows role-based security. When you enable role-based security, the entire domain is locked down, and you need to grant specific permissions to open up pieces of it. For each grant, you must specify a permission; you can see what those are from the enumeration. You can optionally specify what securable the permission applies to and specify to which role (an arbitrary name) the permission applies to. By adding the code below to NorthiwindDomain.cs, you can grant several different permissions to different entity set. This is just an example, there are quite a lot of compositions for permissions. We will have a more detailed documentation for this and you can first try them by yourself.
 ```
 [EnableRoleBasedSecurity]
 [Grant(DomainPermissionType.All, On = "Customers")]
