@@ -11,7 +11,7 @@ In the _New Project_ dialog, select _Empty_ template. Under “Add folders and c
 
 <img src="https://raw.githubusercontent.com/wiki/OData/restier/images/Nothwind2.png" width="600px" height="400px" align="center"  />
 
-#### Install the RESTier packages Packages
+#### Install the RESTier Packages
 
 To install RESTier 0.1.0-pre, run the following command in the Package Manager Console
 ```
