@@ -1,11 +1,28 @@
-# Introduction
-The Wiki of RESTier is used for providing samples and tutorials as guidance for users of RESTier.  The RESTier now is still a preview version and the site is under construction. Now there are tutorials of how to use RESTier with the Northwind database. The tutorial has two parts, [Part 1](https://github.com/OData/DomainFramework/wiki/Northwind-Sample---Part-1) is about how to build a basic OData V4 service using RESTier in a few minutes and [Part 2](https://github.com/OData/DomainFramework/wiki/Northwind-Sample---Part-2) is about how to add advanced features and rich domain logic using RESTier.
+Welcome to the RESTier wiki !
 
-The other parts of the Wiki pages will come soon.
+RESTier now is still a ***preview*** version, all kinds of feedback are warmly welcome.
 
-# Contributing to the Wiki
-Developers and users of RESTier are very welcomed to contribute documentation of their contributed code, missing sections, or modification to the Wiki. If you want to contribute to the Wiki, simply clone the Git repository of the Wiki by running the command below
-```
-git clone https://github.com/OData/restier.wiki.git
-```
-and then send pull requests to us. Your contribute is highly appreciated !
+### Brief Introduction
+RESTier is a RESTful API development framework for building standardized, OData V4 based REST services on .NET. It can be seen as a middle-ware on top of Web API OData. RESTier can provide convenience to bootstrap an OData service and add business logic like what WCF Data Services does as well as flexibily and easy customization like what Web API OData does.
+
+### Contribute to RESTier
+
+[Contribute to RESTier]() shows you how to :
+
+ - Provide feedback / bug report to RESTier
+ - Contribute to Code
+ - Contribute to Documentation
+
+### Documentation and Tutorials
+
+[Getting started with RESTier - Basic Step](https://github.com/OData/RESTier/wiki/Northwind-Sample---Part-1)
+This tutorial tells you how to use RESTier within minutes to build an OData V4 RESTful service.
+
+[Getting started with RESTier - Advanced Step](https://github.com/OData/RESTier/wiki/Northwind-Sample---Part-2)
+This tutorial is based on the Getting started with RESTier - Part1 with more advance scenarios showing you how to: 1) fall back to Web API OData to enable complex features 2) Add rich business logic to the RESTfull service.
+
+[Features Supported by RESTier - Preview]()
+This wiki lists features supported by the preview version.
+
+[Contribute to RESTier]() 
+This wiki shows you how to contribute to RESTier in any way you would like.
