@@ -9,6 +9,7 @@ RESTier can be easily installed by running the following command in the [Package
 ```
 PM> Install-Package Microsoft.Restier -Pre 
 ```
+Or get it directly from [nuget.org](http://www.nuget.org/packages/Microsoft.Restier/0.1.0-pre)
 
 
 ### Contribute to RESTier
