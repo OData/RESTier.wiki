@@ -7,7 +7,16 @@ RESTier currently is still a preview release, so there are still some room to im
 
 ### Attribute Routing
 You can use Attribute Routing to fall back to Web API OData. Add the code below to NorthwindController.cs. 
-```
+```csharp
+using Microsoft.Restier.WebApi;
+using RESTierDemo.Models;
+using System.Data.Entity.Infrastructure;
+using System.Linq;
+using System.Web.Http;
+using System.Web.OData;
+using System.Web.OData.Routing;
+
+
 // Attribute routing to enable query on property and property value
 [ODataRoute("Customers({key})/CompanyName")]
 [ODataRoute("Customers({key})/CompanyName/$value")]
@@ -50,7 +59,7 @@ public IHttpActionResult UpdateProductUnitPrice(int key, [FromBody]decimal price
 
 Entity counts are not currently handled by the ODataDomainController, but you can easily implement them yourself. The example below queries the database for the count asynchronously.
 
-```
+```csharp
 // Attribute routing to enable $count
 [ODataRoute("Products/$count")]
 public async Task<IHttpActionResult> GetProductsCount()
@@ -66,7 +75,12 @@ One important feature for RESTier is that it can easily enable rich domain logic
 ### Imperative Views
 With the convention-based module, you define these using `protected` properties that return `IQueryable<T>`. For the current iteration, `T` must be an existing entity type. Imperative views are also read-only in the current iteration. For example, by adding the code below to NorthwindDomain.cs, you can easily add an entity set named CurrentOrders in both metadata and entity set containers.
 
-```
+```csharp
+using System.Linq;
+using Microsoft.Restier.Conventions;
+using Microsoft.Restier.Core;
+using Microsoft.Restier.EntityFramework;
+
 [EnableConventions]
 public class NorthwindDomain : DbDomain<NorthwindContext>
 {
@@ -83,9 +97,9 @@ public class NorthwindDomain : DbDomain<NorthwindContext>
 	// Other code
 }
 ```
-After adding `[EnableConventions]`and imperative views of `CurrentOrders`, you can try with http://localhost:31181/api/Northwind/$metadata, and the result now contains
+After adding `[EnableConventions]`and imperative views of `CurrentOrders`, you can try with http://localhost:<ISS Express port>/api/Northwind/$metadata, and the result now contains
 
-```
+```xml
 <EntityContainer>
 ......
 	<EntitySet Name="CurrentOrders" EntityType="Microsoft.Data.Domain.Samples.Northwind.Models.Order" />
@@ -117,7 +131,7 @@ And you can query on CurrentOrders http://localhost:31181/api/Northwind/CurrentO
 ### Entity Set Filters
 With the convention-based module, these are specified using “OnFilterEntitySet” taking an `IQueryable<T>` and returning an `IQueryable<T>` where `T` is the type of the entities in the entity set. By adding the code below to NorthwindDomain.cs, all queries to Customers will only return Customers from France.
 
-```
+```csharp
 private IQueryable<Customer> OnFilterCustomers(IQueryable<Customer> customers)
 {
     return customers.Where(c => c.Country == "France");
@@ -138,7 +152,7 @@ public async Task<IHttpActionResult> GetCustomersCount()
 ```
 ### Submit Logic
 RESTier also can help you with your submit logic. By adding the code below to NorthwindDomain.cs, you can define what to be done when updating a Product. You can do this to all entity set with all operations (Updated, Inserted, Deleted, Updating, Inserting, Deleting) as long as you follow the naming convention OnOperationEntitySet.
-```
+```csharp
 private void OnUpdatingProducts(Product product)
 {
     // Logic when updating a product
@@ -153,7 +167,13 @@ By adding the code above,
 
 ### Role-based Security
 RESTier also allows role-based security. When you enable role-based security, the entire domain is locked down, and you need to grant specific permissions to open up pieces of it. For each grant, you must specify a permission; you can see what those are from the enumeration. You can optionally specify what securable the permission applies to and specify to which role (an arbitrary name) the permission applies to. By adding the code below to NorthiwindDomain.cs, you can grant several different permissions to different entity set. This is just an example, there are quite a lot of compositions for permissions. We will have a more detailed documentation for this and you can first try them by yourself.
-```
+```csharp
+using System.Linq;
+using Microsoft.Restier.Conventions;
+using Microsoft.Restier.Core;
+using Microsoft.Restier.EntityFramework;
+using Microsoft.Restier.Security;
+
 [EnableRoleBasedSecurity]
 [Grant(DomainPermissionType.All, On = "Customers")]
 [Grant(DomainPermissionType.All, On = "Products")]
