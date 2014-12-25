@@ -142,7 +142,7 @@ _**Enabling Filtered Entity Counts**_
 
 Because Entity Counts are not handled internally, the aforementioned Count method will not be passed through any filters you create. To correct this, you must modify your Count function to explicitly call the filter method. An example of this is below.
 
-```
+```csharp
 // Attribute routing to enable $count
 [ODataRoute("Customers/$count")]
 public async Task<IHttpActionResult> GetCustomersCount()
