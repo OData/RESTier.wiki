@@ -49,6 +49,8 @@ And now when you check the Models folder in Solution Explorer, you can see all m
 In Solution Explorer, right-click the Models folder. From the context menu, click Add > Class, name the class NorthwindDomain. In the NorthwindDomain.cs, replace the code with the following.
 
 ```csharp
+using Microsoft.Restier.EntityFramework;
+
 public class NorthwindDomain : DbDomain<NorthwindContext>
 {
     public NorthwindContext Context 
@@ -60,6 +62,8 @@ public class NorthwindDomain : DbDomain<NorthwindContext>
 Then in Solution Explorer, right-click the Controllers folder. From the context menu, click Add > Controller, name the controller NorthwindController. In the NorthwindController.cs, replace the boilerplate code with the following.
 
 ```csharp
+using Microsoft.Restier.WebApi;
+
 public class NorthwindController : ODataDomainController<NorthwindDomain>
 {
     private NorthwindContext DbContext
@@ -71,7 +75,7 @@ public class NorthwindController : ODataDomainController<NorthwindDomain>
 ```
 
 #### Configure the OData Endpoint
-Open the file App_Start/WebApiConfic.cs. Replace the boilerplate code with the following. 
+Open the file App_Start/WebApiConfig.cs. Replace the boilerplate code with the following. 
 
 ```csharp
 using Microsoft.Restier.WebApi;
@@ -100,4 +104,4 @@ public static class WebApiConfig
 
 ```
 
-After these steps, you have finish bootstrapping an OData service endpoint. You can then *Run* the project and an OData service is started. Then you can start by the URL http://localhost:31181/api/Northwind to view all available entity sets and try with other basic OData CURD operations.
+After these steps, you have finish bootstrapping an OData service endpoint. You can then *Run* the project and an OData service is started. Then you can start by the URL http://localhost:<ISS Express port>/api/Northwind to view all available entity sets and try with other basic OData CURD operations.
