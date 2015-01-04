@@ -17,7 +17,8 @@ Or get it directly from [nuget.org](http://www.nuget.org/packages/Microsoft.Rest
 This tutorial tells you how to use RESTier within minutes to build an OData V4 RESTful service. The sample is built agains the Northwind database.
 
 [Samples: Getting started - advanced](https://github.com/OData/RESTier/wiki/Getting-started---Advanced-Tutorial)
-This tutorial is based on the Getting started with RESTier - Part1 with more advance scenarios showing you how to: - Fall back to Web API OData to enable complex features 
+This tutorial is based on the Getting started basic with more advance scenarios showing you how to: 
+- Fall back to Web API OData to enable complex features 
 - Add rich business logic to the RESTfull service.
 
 [Samples: How to enable multiple controllers](https://github.com/OData/RESTier/wiki/Samples-:-How-to-enable-multiple-controllers)
