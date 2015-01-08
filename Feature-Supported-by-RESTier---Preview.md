@@ -6,15 +6,15 @@ Below are features supported in RESTier preview as well as limitations in curren
 **Features directly supported** (just create one controller and all features below are automatically enabled)
 
  - Basic queries for metadata and top level entities.
- - System query options \$select, \$expand, \$filter, \$orderby, \$top,
-  \ $skip, \$orderby, \$format.
+ - System query options $select, $expand, $filter, $orderby, $top,
+  $skip, $orderby, $format.
  - Requesting related entities
  - Create, Update and Delete on top-level entities
  - Batch request
 
 **Leverage attribute routing to fall back to Web API OData for features not directly supported by RESTier**
 
- - Requesting entity references with \$ref
+ - Requesting entity references with $ref
  - Create, Update and Delete on none top-level entities
  - Modify relationships between entities.
  - etc.
