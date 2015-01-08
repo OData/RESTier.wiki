@@ -1,5 +1,5 @@
 
-Below are features supported in RESTier preview. We put these features into two categories : 1) for user to build basic OData services 2) make user easy to add business logic into an OData service.
+Below are features supported in RESTier preview as well as limitations in current version.
 
 ### Easily build an OData V4 service
 
@@ -39,3 +39,10 @@ Below are features supported in RESTier preview. We put these features into two 
  - Submit logic
 
     With submit logic, you can customize behavior when /  after a specific operation on an entity set.
+
+### Limitations
+
+- Only supports V4
+- Only supports Entity Framework as data providers
+
+These are two main limitations currently and we have considered to improve them in the future release. We'd like to hear your feedback and suggestion of how to improve RESTier.
