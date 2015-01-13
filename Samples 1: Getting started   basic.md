@@ -23,7 +23,7 @@ Current version of RESTier only supports Entity Framework as Data Provider. You 
 
 For this sample, we will use Entity Framework 6 Tools to automatically generate the model class from the database file. So download and install the [EF 6 tools](http://www.microsoft.com/en-in/download/details.aspx?id=40762).
 
-First you need to [import the Northwind database file](http://msdn.microsoft.com/en-us/library/8b6y4c7s.aspx)
+First you need to [import the Northwind database file](http://msdn.microsoft.com/en-us/library/8b6y4c7s.aspx). In case that sometimes it's hard to import the Northwind, you can also directly add the [Northwind.mdf](https://github.com/OData/RESTier/blob/master/assets/data/Northwind.mdf) to the `App_Data` folder.
 
 Then in Solution Explorer, right-click the App_Data folder. From the context menu, click _Add > Existing Item…_ and navigate to the downloaded Northwind database file.
 
