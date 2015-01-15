@@ -9,7 +9,7 @@ Just create one `ODataDomainController<>` and all of the features below are auto
 
  - Basic queries for metadata and top level entities.
  - System query options `$select`, `$expand`, `$filter`, `$orderby`, `$top`,
-  `$skip`, `$orderby`, and `$format`.
+  `$skip`, and `$format`.
  - Ability to request related entities.
  - Create, Update and Delete top-level entities.
  - Batch requests.
