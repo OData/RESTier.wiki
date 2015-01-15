@@ -1,48 +1,52 @@
 
-Below are features supported in RESTier preview as well as limitations in current version.
+Below are the features supported in the RESTier preview, as well as the limitations of the current version.
 
 ### Easily build an OData V4 service
 
-**Features directly supported** (just create one controller and all features below are automatically enabled)
+**Features directly supported**
+
+Just create one `ODataDomainController<>` and all of the features below are automatically enabled:
 
  - Basic queries for metadata and top level entities.
- - System query options $select, $expand, $filter, $orderby, $top,
-  $skip, $orderby, $format.
- - Requesting related entities
- - Create, Update and Delete on top-level entities
- - Batch request
+ - System query options `$select`, `$expand`, `$filter`, `$orderby`, `$top`,
+  `$skip`, `$orderby`, and `$format`.
+ - Ability to request related entities.
+ - Create, Update and Delete top-level entities.
+ - Batch requests.
 
-**Leverage attribute routing to fall back to Web API OData for features not directly supported by RESTier**
+**Leverage attribute routing to fall back to [Web API OData](http://www.asp.net/web-api/overview/odata-support-in-aspnet-web-api/odata-v4/create-an-odata-v4-endpoint) for features not directly supported by RESTier**
 
- - Requesting entity references with $ref
- - Create, Update and Delete on none top-level entities
+ - Request entity references with `$ref`.
+ - Create, Update and Delete entities not on the top-level.
  - Modify relationships between entities.
  - etc.
 
-**EdmModelExtender to support features currently not directly supported by RESTier.** 
+**Use `EdmModelExtender` to support features currently not directly supported by RESTier.** 
 
- - OData function
- - OData actionc
+ - OData functions.
+ - OData actions
 
 ### Rich domain logic
 
  - Role-based security
 
-    You can easily set restrictions for different entity set. For example, you can make users have READ permission on some of the entity sets and INSPECT (only view it on $metadata) on others.
+    You can easily set restrictions for different entity sets. For example, you can provide users with READ permission on some entity sets, and INSPECT (only provides access to $metadata) on others.
 
  - Imperative views 
-   Customized entity set which are not in data model can be easily added. Currently CUD operations are not allowed on these entity sets yet.
+
+   Customized entity sets which are not in the data model can be easily added. Currently, these entity sets are read-only, and do not support CUD (Create, Update, Delete) operations.
+
  - Entity set filters
 
-    With entity set filters, you can easily set filters before entity data show up. For example, you want users to see only part of Customer according to UserID, you can use entity set filters.
+    With entity set filters, you can easily set filters *before* entity data is retrieved. For example, if you want users to only see part of Customers based on their UserID, you can use entity set filters to pre-filter the results.
 
  - Submit logic
 
-    With submit logic, you can customize behavior when /  after a specific operation on an entity set.
+    With submit logic, you can add custom business logic that fires during or after a specific operation is performed on an entity set (e.g., `OnInsertedProducts`).
 
 ### Limitations
 
-- Only supports V4
-- Only supports Entity Framework as data providers
+- Only supports OData V4.
+- Only supports Entity Framework as data providers.
 
-These are two main limitations currently and we have considered to improve them in the future release. We'd like to hear your feedback and suggestion of how to improve RESTier.
+These are the two primary limitations currently, and we are looking at mitigating them in future releases. In the meanwhile, we'd like to hear your feedback and suggestions on how to improve RESTier.
