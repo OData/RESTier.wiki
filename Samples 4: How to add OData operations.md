@@ -1,11 +1,11 @@
-In the current version, RESTier doesn't natively support OData operations (function and action) because current version depends on Entity Framework which has no such concept. But we provide a way to extend the model built and make it possible for users to add OData operations in their OData services.
+In the current version, RESTier doesn't natively support OData operations (functions and actions) because [Entity Framework](http://msdn.microsoft.com/en-us/data/ef.aspx) has no related concept. To mitigate this, we provide a way to extend the model to make it possible for users to add OData operations to their OData services.
 
-The very basic idea is to allow user to extend the `Edm Model` to add actions and functions. 
+The basic idea is to allow user to extend the `Edm Model` to add actions and functions. 
 
 ### Code Sample
-Here we assume that you are familiar with the very basic use of RESTier, if not, please refer to the basic tutorials.
+Here we assume that you are familiar with the basic use of RESTier, if not, please refer to the [basic tutorial](https://github.com/OData/RESTier/wiki/Samples-1:-Getting-started---basic).
 
-Add the convention method `OnModelExtending` in `NorthwindDomain`
+First, add the convention method `OnModelExtending` in `NorthwindDomain`:
 ```csharp
     using Microsoft.OData.Edm;
     using Microsoft.OData.Edm.Library;
@@ -29,9 +29,9 @@ Add the convention method `OnModelExtending` in `NorthwindDomain`
      }
 ```
 
-Then in the `NorthwindController`, add the code below
+Then, in the `NorthwindController`, add the following code:
 ```csharp
-    public class NorthwindController :ODataDomainController<NorthwindDomain>
+    public class NorthwindController : ODataDomainController<NorthwindDomain>
     {
         // other code
 
@@ -45,7 +45,7 @@ Then in the `NorthwindController`, add the code below
      }
 ```
 
-Then you successfully support function `MostExpensive` bounded to Products in your OData service.
+Now, you are successfully supporting a `MostExpensive` function bound to the Products entity set in your OData service.
 
 ### In the future
-Working directly on `Edm Model` can be a little tricky but with more flexibility. We are planning to improve the support for OData operations in the coming release with a more user-friendly way. 
+Working directly on `Edm Model` can be a bit tricky, even though it adds quite a bit of flexibility. In the coming release, we are planning on improving the support for OData operations with a more user-friendly approach. 
