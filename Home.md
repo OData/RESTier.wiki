@@ -1,35 +1,34 @@
-Welcome to the RESTier wiki !
+Welcome to the RESTier wiki!
 
-RESTier now is still a ***preview*** version, all kinds of feedback are warmly welcome.
+RESTier now is still a ***preview*** version; all kinds of feedback are warmly welcome.
 
 ### Brief Introduction
-RESTier is a RESTful API development framework for building standardized, OData V4 based REST services on .NET. It can be seen as a middle-ware on top of Web API OData. RESTier can provide convenience to bootstrap an OData service and add business logic like what WCF Data Services does as well as flexibily and easy customization like what Web API OData does.
+RESTier is a RESTful API development framework for building standardized, [OData V4](http://www.odata.org/documentation/odata-version-4-0/) based REST services on .NET. It can be seen as a middle-ware on top of Web API OData. RESTier combines the convenience and simplicity of [WCF Data Services](http://msdn.microsoft.com/en-us/library/cc668792%28v=vs.110%29.aspx) alongside the flexibility and extensibility of [Web API OData](http://www.asp.net/web-api/overview/odata-support-in-aspnet-web-api/odata-v4/create-an-odata-v4-endpoint).
 
-RESTier can be easily installed by running the following command in the [Package Manager Console](http://docs.nuget.org/docs/start-here/using-the-package-manager-console)
+RESTier can be easily installed by running the following command in the [Package Manager Console](http://docs.nuget.org/docs/start-here/using-the-package-manager-console):
 ```
 PM> Install-Package Microsoft.Restier -Pre 
 ```
-Or get it directly from [nuget.org](http://www.nuget.org/packages/Microsoft.Restier/0.1.0-pre)
+Or you can get it directly from [nuget.org](http://www.nuget.org/packages/Microsoft.Restier/0.1.0-pre).
 
 ### Document and Tutorials
 
 [Samples 1: Getting started - basic](https://github.com/OData/RESTier/wiki/Samples-1:-Getting-started---basic)
-This tutorial tells you how to use RESTier within minutes to build an OData V4 RESTful service. The sample is built agains the Northwind database.
+provides a foundation for setting up RESTier to build an OData V4 RESTful service in minutes. The sample is built against the [Northwind sample database](http://msdn.microsoft.com/en-us/library/8b6y4c7s.aspx).
 
 [Samples 2: Getting started - advanced](https://github.com/OData/RESTier/wiki/Samples-2:-Getting-started---advanced)
-This tutorial is based on the Getting started basic with more advance scenarios showing you how to: 
-- Fall back to Web API OData to enable complex features 
+extends the basic tutorial with more advance scenarios showing you how to: 
+- Enable complex features by falling back to Web API OData.
 - Add rich business logic to the RESTfull service.
 
 [Samples 3: How to enable multiple controllers](https://github.com/OData/RESTier/wiki/Samples-3:-How-to-enable-multiple-controllers)
-This sample shows how to use multiple controllers in RESTier.
+shows you how to use multiple controllers in RESTier.
 
 [Samples4: How to add OData operations](https://github.com/OData/RESTier/wiki/Samples-4:-How-to-add-OData-operations)
-This sample shows how to add functions and actions in RESTier.
+demonstrates how to add functions and actions in RESTier.
 
 [Features Supported by RESTier - Preview](https://github.com/OData/RESTier/wiki/Feature-Supported-by-RESTier---Preview)
-This wiki lists features supported by the preview version.
+provides a list of features that are currently supported by the preview version.
 
-[Contribute to RESTier](https://github.com/OData/RESTier/wiki/Contribute-to-RESTier) 
-This wiki shows you how to contribute to RESTier in any way you would like.
-
+[Contribute to RESTier](https://github.com/OData/RESTier/wiki/Contribute-to-RESTier)
+includes way you can participate in RESTier by reporting bugs, providing feedback, updating the documentation, or contributing to the ongoing development itself.
