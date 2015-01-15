@@ -1,7 +1,7 @@
-First of all, we would like to emphasize that one of the fascinating feature of RESTier is that you can only use **ONE Controller** inheriting from *ODataDomainController<DbDomain>*to bootstrap an OData service. But we got some feedback from our early customers that for some reasons like separating logic for different entity sets, there may be still need for multiple controllers. So in RESTier, you can choose to use ONE to MANY controllers to make your work done. The behavior specified in specific controllers will overwrite the default behavior of the the "one controller".
+First of all, we would like to emphasize that one of the fascinating features of RESTier is that you only need to use **ONE Controller** inheriting from *ODataDomainController<DbDomain>* to bootstrap an OData service. But we got some feedback from our early customers that for reasons such as separating logic for different entity sets, there may still be a need for multiple controllers. So in RESTier, you can choose to use ONE to MANY controllers. The behavior defined in specific controllers will overwrite the default behavior of the the "one controller".
 
 ### Code Samples
-Here we assume that you are familiar with the very basic use of RESTier, if not, please refer to the [basic tutorials](https://github.com/OData/RESTier/wiki/Getting-started---Basic-Tutorial)
+Here we assume that you are familiar with the basic implementation of RESTier; if not, please refer to the [basic tutorials](https://github.com/OData/RESTier/wiki/Getting-started---Basic-Tutorial).
 
 Below is the default one controller
 ```csharp
