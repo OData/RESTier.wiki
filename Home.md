@@ -13,18 +13,18 @@ Or you can get it directly from [nuget.org](http://www.nuget.org/packages/Micros
 
 ### Document and Tutorials
 
-[Samples 1: Getting started - basic](https://github.com/OData/RESTier/wiki/Samples-1:-Getting-started---basic)
+[Samples 1: Getting started - basic](https://github.com/OData/RESTier/wiki/%5BSamples-1%5D-Getting-started---basic)
 provides a foundation for setting up RESTier to build an OData V4 RESTful service in minutes. The sample is built against the [Northwind sample database](http://msdn.microsoft.com/en-us/library/8b6y4c7s.aspx).
 
-[Samples 2: Getting started - advanced](https://github.com/OData/RESTier/wiki/Samples-2:-Getting-started---advanced)
+[Samples 2: Getting started - advanced](https://github.com/OData/RESTier/wiki/%5BSamples-2%5D-Getting-started---advanced)
 extends the basic tutorial with more advance scenarios showing you how to: 
 - Enable complex features by falling back to Web API OData.
 - Add rich business logic to the RESTfull service.
 
-[Samples 3: How to enable multiple controllers](https://github.com/OData/RESTier/wiki/Samples-3:-How-to-enable-multiple-controllers)
+[Samples 3: How to enable multiple controllers](https://github.com/OData/RESTier/wiki/%5BSamples-3%5D-How-to-enable-multiple-controllers)
 shows you how to use multiple controllers in RESTier.
 
-[Samples4: How to add OData operations](https://github.com/OData/RESTier/wiki/Samples-4:-How-to-add-OData-operations)
+[Samples4: How to add OData operations](https://github.com/OData/RESTier/wiki/%5BSamples-4%5D-How-to-add-OData-operations)
 demonstrates how to add functions and actions in RESTier.
 
 [Features Supported by RESTier - Preview](https://github.com/OData/RESTier/wiki/Feature-Supported-by-RESTier---Preview)
