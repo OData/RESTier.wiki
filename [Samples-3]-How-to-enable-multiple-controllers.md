@@ -35,8 +35,8 @@ Below is a _specific_ controller for the entity set *Regions*. This is exactly t
         [EnableQuery]
         public SingleResult<Region> Get(int key)
         {
-            var result = customerFucntion(); // Fake user logic
-            return result ;
+            var result = _context.Regions.Where(r => r.RegionID == key);
+            return SingleResult.Create(result);
         }
     }
 ```
