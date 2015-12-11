@@ -51,7 +51,7 @@ In Solution Explorer, right-click the Models folder. From the context menu, clic
 ```csharp
 using Microsoft.Restier.EntityFramework;
 
-public class NorthwindDomain : DbDomain<NorthwindContext>
+public class NorthwindDomain : DbApi<NorthwindContext>
 {
     public NorthwindContext Context 
     { 
@@ -64,7 +64,7 @@ Then in Solution Explorer, right-click the Controllers folder. From the context 
 ```csharp
 using Microsoft.Restier.WebApi;
 
-public class NorthwindController : ODataDomainController<NorthwindDomain>
+public class NorthwindController : RestierController<NorthwindDomain>
 {
     private NorthwindContext DbContext
     {
