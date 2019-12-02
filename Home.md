@@ -4,7 +4,7 @@ This section of the project will be your home for engaging with the project team
 
 ## Your Restier Team
 * [[Robert McLaws|Robert McLaws]] [CloudNimble]
-* [[Chris Woodruff|Chris Woodruff]] [JetBrains]
+* [[Chris Woodruff|Chris Woodruff]] [Quicken Loans]
 * [[Michael Pizzo|Michael Pizzo]] [Microsoft]
 
 ## Contributor Handbook
