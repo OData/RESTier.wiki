@@ -1,22 +1,27 @@
-DRAFT
+# Restier Version 2.0
 
-# Goal
+## Purpose
 **To build a modern, streamlined framework for implementing secure, scalable, and queryable APIs.** 
 
 This framework will:
  - Leverage the power and familiarity of OData maintain compatibility with existing .NET API Deployments.
  - Turn Restier into a SimpleMessageBus-like pipeline for processing incoming and outgoing entities over HTTP.
- - Run natively on .NET 5.0 and later.
+ - Run natively on .NET 8.0 and later.
 
-# Focus Areas
-Version 2.0 will leverage the knowledge gained over the last 5 years to modernize the architecture in a number of ways. Here are some of the areas we'll be focusing on:
+## Two Pillars
+ - Magic API
+ - Data Processing Pipeline
 
-## Pipeline
-If you think about what Restier is really trying to accomplish, it's a pipeline that validates and transforms entities that are flowing over a pipeline that starts and ends with HTTP. Those entities may go to other systems in between, like an Entity Framework database... but ultimately you put an entity in the pipe, it's changed as it moves through the pipe, and you get the final version out the other end.
+## Goals
+ - Use any ASP.NET API Stack (OData, GraphQL, whatever)
+ - Use any Persistence Stack (EF6, EFCore, Dapr)
+ - Address end-to end serialization issues (update / remove the OData Serializer?)
 
-In v1, this pipeline is fixed to operate one way. You can replace this way by injecting a different handler, but with the right architecture, this is not necessary. PipelineLifecycle handlers, injected in a given order, could control the pipeline lifecycle. Each handler would then loop through sets of Entity handlers to handle processes like building models, validating entities, and firing pre- and post-processing events.
+## Non-Goals
+ - Restier on Java / Python / Go
+ - Querying over Twitter / Azure AD / OpenAI
 
-### Issues To Address
+## Issues To Address
 
 - Authorization only handles access to EntitySets by default. The user needs to be able to define rules that control access to individual Entities.
 - Nesting handlers is a sub-optimal way to handle processing pipelines. Process should pull multiple handlers conforming to the same interface from the DI container and execute them in the order they were registered.
@@ -35,7 +40,7 @@ In v1, this pipeline is fixed to operate one way. You can replace this way by in
     - Increases internal complexity looking for multiple attributes
     - Breaks people's code.
 
-## Dependency Injection
+### Dependency Injection
 Restier was designed at a time when there were about 13 different DI solutions on the market. Now, DI is a fundamental .NET concept that permeates many systems. Restier's use of DI needs to be overhauled so it is a good citizen to apps it is installed in.
 
 ### Issues To Address
@@ -43,7 +48,7 @@ Restier was designed at a time when there were about 13 different DI solutions o
 - Implement Container hierarchies in Restier
 - Simplify services that don't require state so that as many as possible can be application-wide services.
 
-## Reflection
+### Reflection
 
 ### Issues To Address
 - Determine if caching Convention-Based lookups would improve performance.
