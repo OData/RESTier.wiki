@@ -14,8 +14,11 @@ This framework will:
 
 ## Goals
  - Use any ASP.NET API Stack (OData, GraphQL, whatever)
- - Use any Persistence Stack (EF6, EFCore, Dapr)
+ - Use any Persistence Stack (EF6, EFCore, Dapr, NoSQL)
  - Address end-to end serialization issues (update / remove the OData Serializer?)
+
+## Possible Goals
+ -  [Let you operate over dynamic databases?](https://github.com/OData/RESTier/issues/693)
 
 ## Non-Goals
  - Restier on Java / Python / Go
