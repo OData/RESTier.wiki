@@ -13,8 +13,10 @@ This framework will:
  - Data Processing Pipeline
 
 ## Goals
- - Use any ASP.NET API Stack (OData, GraphQL, whatever)
+ - Use any ASP.NET API Stack (Controllers, Middleware, Minimal APIs)
+ - Use any Query layer (OData URLs, GraphQL, etc)
  - Use any Persistence Stack (EF6, EFCore, Dapr, NoSQL)
+ - Use any Output Stack (OData, GraphQL, gRPC)
  - Address end-to end serialization issues (update / remove the OData Serializer?)
 
 ## Possible Goals
@@ -47,6 +49,8 @@ This framework will:
 Restier was designed at a time when there were about 13 different DI solutions on the market. Now, DI is a fundamental .NET concept that permeates many systems. Restier's use of DI needs to be overhauled so it is a good citizen to apps it is installed in.
 
 ### Issues To Address
+- ApiBase-derived classes have to use service location instead of constructor or method injection to resolve dependencies.
+- Because the class inheriting from ApiBase is not itself a controller, it does not have direct access to the HttpContext for the request. You can inject the IHttpContextAccessor into the constructor for your Api class, but the issue above makes it clunky.
 - Hopefully [resolve this issue about DI container hierarchies](https://github.com/OData/WebApi/issues/2442) for OData 8.0.
 - Implement Container hierarchies in Restier
 - Simplify services that don't require state so that as many as possible can be application-wide services.
